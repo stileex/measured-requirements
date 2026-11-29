@@ -23,7 +23,7 @@ configs:
 
 The real working memory, CPU and disk of self-hosted applications, measured on a bench at idle, under light use and under sustained use, with the memory to plan for the whole server and the smallest server size validated by a replay.
 
-Every measurement carries the version of the application, its image digest, the date and the version of the method. The figures are the ones published at **[stileex.xyz/apps](https://stileex.xyz/apps)**, where each application has its page.
+Every measurement carries the version of the application, its image digest, the date and the version of the method. The figures are the ones published at **[stileex.xyz/en/apps](https://stileex.xyz/en/apps)**, where each application has its page.
 
 ## What is measured
 
@@ -33,7 +33,7 @@ Every measurement carries the version of the application, its image digest, the 
 - **Memory to plan**: the highest working memory peak of the whole server, over every run and the first start, plus 25%.
 - **Smallest validated size**: the smallest size of a neutral scale (memory of 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan, with CPU under 70% of its vCPU, validated by a replay of the sustained profile on a server cut to that size.
 
-The full method, versioned: **[stileex.xyz/method](https://stileex.xyz/method)**. The scripts of the bench, under the MIT license: **[stileex.xyz/method#scripts](https://stileex.xyz/method#scripts)**.
+The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/method)**. The scripts of the bench, under the MIT license: **[stileex.xyz/en/method#scripts](https://stileex.xyz/en/method#scripts)**.
 
 ## Files
 
@@ -50,7 +50,7 @@ The same data is served live by the API (`GET https://api.stileex.xyz/v1/apps`, 
 
 Under the **CC BY 4.0** license: you may reuse the data, citing Stileex and linking to the page of the application.
 
-> Stileex, "Measured server requirements of self-hosted software", https://stileex.xyz/apps
+> Stileex, "Measured server requirements of self-hosted software", https://stileex.xyz/en/apps
 
 ## Updates
 
