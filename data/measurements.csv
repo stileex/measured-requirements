@@ -1,4 +1,7 @@
 application,version,date,method,profile,working_memory_median_bytes,working_memory_peak_bytes,cpu_p95_vcpu,memory_to_plan_bytes,validated_vcpu,validated_memory_mib
+adguard-home,v1.0.0,2026-11-29,1.1,idle,57866240,58269696,5.9E-5,371092480,1,512
+adguard-home,v1.0.0,2026-11-29,1.1,light,69447680,70737920,0.001976,386211840,1,512
+adguard-home,v1.0.0,2026-11-29,1.1,sustained,96599040,97562624,0.005675,418411520,1,512
 nginx-proxy-manager,2.17.1,2026-11-28,1.1,idle,140591104,141553664,0.000269,604554240,1,1024
 nginx-proxy-manager,2.17.1,2026-11-28,1.1,light,180807680,184561664,0.003887,611128320,1,1024
 nginx-proxy-manager,2.17.1,2026-11-28,1.1,sustained,324057088,346673152,0.011298,750402560,1,1024
