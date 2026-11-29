@@ -1,0 +1,28 @@
+name: Refresh the data
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the current measurements from stileex.xyz
+        run: bash scripts/sync.sh
+      - name: Commit when the data changed
+        run: |
+          git config user.name "stileex"
+          git config user.email "contact@stileex.xyz"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "Data refreshed from stileex.xyz"
+            git push
+          fi

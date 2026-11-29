@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+title: "Measured server requirements of self-hosted software"
+type: dataset
+authors:
+  - name: "Stileex"
+license: CC-BY-4.0
+url: "https://stileex.xyz/apps"
+repository-code: "https://github.com/stileex/measured-requirements"
+keywords:
+  - self-hosting
+  - server requirements
+  - memory
+  - benchmark

@@ -1,0 +1,57 @@
+---
+license: cc-by-4.0
+pretty_name: Measured server requirements of self-hosted software
+language:
+  - en
+tags:
+  - self-hosting
+  - server-requirements
+  - benchmark
+  - memory
+  - cpu
+  - docker
+size_categories:
+  - n<1K
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: data/measurements.csv
+---
+
+# Measured server requirements of self-hosted software
+
+The real working memory, CPU and disk of self-hosted applications, measured on a bench at idle, under light use and under sustained use, with the memory to plan for the whole server and the smallest server size validated by a replay.
+
+Every measurement carries the version of the application, its image digest, the date and the version of the method. The figures are the ones published at **[stileex.xyz/apps](https://stileex.xyz/apps)**, where each application has its page.
+
+## What is measured
+
+- **Three profiles**: idle (installed, no data), light use (10 simulated users or the application's own unit) and sustained use (50), each after a reference dataset, played by k6 from another server.
+- **At least two independent runs per profile**, each from a clean snapshot with a fresh installation; a third run when the two differ by more than 10% on a central value. The median and the range (lowest to highest) are published.
+- **Working memory**: memory in use minus the inactive file cache, read once per second in cgroup v2, for every service of the application and for the whole server (system and Docker included). CPU in vCPU. Disk reads and writes of the server's file system.
+- **Memory to plan**: the highest working memory peak of the whole server, over every run and the first start, plus 25%.
+- **Smallest validated size**: the smallest size of a neutral scale (memory of 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan, with CPU under 70% of its vCPU, validated by a replay of the sustained profile on a server cut to that size.
+
+The full method, versioned: **[stileex.xyz/method](https://stileex.xyz/method)**. The scripts of the bench, under the MIT license: **[stileex.xyz/method#scripts](https://stileex.xyz/method#scripts)**.
+
+## Files
+
+| File | Content |
+|---|---|
+| `data/measurements.json` | every current measurement, whole, as the bench published it |
+| `data/measurements.csv` | one row per application and profile, with the figures most read |
+
+`measurements.csv` columns: `application`, `version`, `date`, `method`, `profile`, `working_memory_median_bytes`, `working_memory_peak_bytes`, `cpu_p95_vcpu`, `memory_to_plan_bytes` (for that profile; the memory to plan of the application is the highest of its profiles), `validated_vcpu`, `validated_memory_mib`.
+
+The same data is served live by the API (`GET https://api.stileex.xyz/v1/apps`, `/v1/apps/{slug}`) and by the MCP server `xyz.stileex/measured-requirements` (`https://mcp.stileex.xyz/mcp/requirements`), with no key.
+
+## License and citation
+
+Under the **CC BY 4.0** license: you may reuse the data, citing Stileex and linking to the page of the application.
+
+> Stileex, "Measured server requirements of self-hosted software", https://stileex.xyz/apps
+
+## Updates
+
+A new measurement is made at every major or minor version of an application, and at least once a year. Each earlier measurement stays published on the page of its application. This repository is refreshed from the platform every week by `scripts/sync.sh`.
