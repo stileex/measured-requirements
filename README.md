@@ -46,6 +46,14 @@ The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/met
 
 The same data is served live by the API (`GET https://api.stileex.xyz/v1/apps`, `/v1/apps/{slug}`) and by the MCP server `xyz.stileex/measured-requirements` (`https://mcp.stileex.xyz/mcp/requirements`), with no key.
 
+## About Stileex
+
+Stileex publishes the measured server requirements of self-hosted software: the RAM, CPU and disk each application really uses, measured on a bench, and the smallest server it was validated on. Every figure carries the application version, the date and the method version, and the data is open, through its pages, a public API and an MCP server that AI assistants can call.
+
+Measured and validated on a [Simafri VPS Pro](https://www.simafri.com/en/vps/), and each page names the Simafri plan that holds the application.
+
+Website: https://stileex.xyz · Contact: contact@stileex.xyz
+
 ## License and citation
 
 Under the **CC BY 4.0** license: you may reuse the data, citing Stileex and linking to the page of the application.
