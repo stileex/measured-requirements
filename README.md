@@ -81,7 +81,9 @@ Website: https://stileex.xyz · Contact: contact@stileex.xyz
 
 Under the **CC BY 4.0** license: you may reuse the data, citing Stileex and linking to the page of the application.
 
-> Stileex, "Measured server requirements of self-hosted software", https://stileex.xyz/en/apps
+> Stileex, "Measured server requirements of self-hosted software", Zenodo, https://doi.org/10.5281/zenodo.25550822, https://stileex.xyz/en/apps
+
+This DOI always leads to the latest version; each version published here has its own.
 
 ## Updates
 

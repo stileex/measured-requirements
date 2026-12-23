@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: "Stileex"
 license: CC-BY-4.0
+doi: 10.5281/zenodo.25550822
 url: "https://stileex.xyz/en/apps"
 repository-code: "https://github.com/stileex/measured-requirements"
 keywords:
