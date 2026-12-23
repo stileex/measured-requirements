@@ -4,16 +4,28 @@ on:
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:
+    inputs:
+      allow_removals:
+        description: 'Accept that an application is gone from the data'
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: sync
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fetch the current measurements from stileex.xyz
+        env:
+          ALLOW_REMOVALS: ${{ inputs.allow_removals }}
         run: bash scripts/sync.sh
       - name: Commit when the data changed
         run: |
@@ -26,3 +38,30 @@ jobs:
             git commit -m "Data refreshed from stileex.xyz"
             git push
           fi
+      # Last, so that a README to update never holds back the data.
+      - name: Check that the README names every column
+        run: python3 scripts/check.py readme README.md data/measurements.csv
+
+  # The copy on Hugging Face, with no stored token: the dataset trusts this workflow (Trusted
+  # Publishers), and the job trades its GitHub identity for a one-hour token on that dataset alone.
+  # Runs once the variable HF_DATASET names the dataset.
+  huggingface:
+    needs: sync
+    if: ${{ !cancelled() && vars.HF_DATASET != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Send the README and the data
+        env:
+          HF_DATASET: ${{ vars.HF_DATASET }}
+          HF_OIDC_RESOURCE: datasets/${{ vars.HF_DATASET }}
+        run: |
+          pipx run --spec huggingface_hub==2.8.0 hf upload "$HF_DATASET" . . --repo-type dataset \
+            --include README.md --include 'data/*' --commit-message "Data refreshed from stileex.xyz"

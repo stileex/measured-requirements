@@ -30,7 +30,7 @@ Every measurement carries the version of the application, its image digest, the 
 - **Three profiles**: idle (installed, no data), light use (10 simulated users or the application's own unit) and sustained use (50), each after a reference dataset, played by k6 from another server.
 - **At least two independent runs per profile**, each from a clean snapshot with a fresh installation; a third run when the two differ by more than 10% on a central value. The median and the range (lowest to highest) are published.
 - **Working memory**: memory in use minus the inactive file cache, read once per second in cgroup v2, for every service of the application and for the whole server (system and Docker included). CPU in vCPU. Disk reads and writes of the server's file system.
-- **Memory to plan**: the highest working memory peak of the whole server, over every run and the first start, plus 25%.
+- **Memory to plan**: the highest working memory peak of the whole server, over every run, the first start and the build on the server when there is one, plus 25%.
 - **Smallest validated size**: the smallest size of a neutral scale (memory of 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan, with CPU under 70% of its vCPU, validated by a replay of the sustained profile on a server cut to that size.
 
 The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/method)**. The scripts of the bench, under the MIT license: **[stileex.xyz/en/method#scripts](https://stileex.xyz/en/method#scripts)**.
@@ -42,7 +42,30 @@ The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/met
 | `data/measurements.json` | every current measurement, whole, as the bench published it |
 | `data/measurements.csv` | one row per application and profile, with the figures most read |
 
-`measurements.csv` columns: `application`, `version`, `date`, `method`, `profile`, `working_memory_median_bytes`, `working_memory_peak_bytes`, `cpu_p95_vcpu`, `memory_to_plan_bytes` (for that profile; the memory to plan of the application is the highest of its profiles), `validated_vcpu`, `validated_memory_mib`.
+Columns of `measurements.csv`:
+
+| Column | Content |
+|---|---|
+| `application` | identifier of the application, the one of its page: `https://stileex.xyz/en/apps/{application}` |
+| `version` | version measured |
+| `date` | date of the measurement |
+| `method` | version of the method |
+| `profile` | `idle`, `light` or `sustained` |
+| `working_memory_median_bytes` | working memory of the application, median |
+| `working_memory_peak_bytes` | working memory of the application, peak |
+| `cpu_p95_vcpu` | CPU of the application, 95th percentile, in vCPU |
+| `memory_to_plan_bytes` | memory to plan for the whole server, for that profile; the memory to plan of the application is the highest of its profiles |
+| `validated_vcpu` | vCPU of the smallest validated size |
+| `validated_memory_mib` | memory of the smallest validated size, in MiB |
+| `bench_server` | server of the bench |
+| `on_simafri_plan` | Simafri plan that holds the application |
+| `on_simafri_vcpu` | vCPU of that plan |
+| `on_simafri_memory_gb` | memory of that plan, in GB |
+| `on_simafri_disk_gb` | disk of that plan, in GB |
+| `on_simafri_self_managed_url` | page of that plan, self-managed |
+| `on_simafri_managed_url` | page of that plan, managed |
+
+`measurements.json` keeps the field names of the bench, in French. The main ones: `nom` (name), `banc` (bench: processor, kernel, versions of Proxmox VE, Docker and k6), `images` (container images with their digest), `profils` (the three profiles, each figure with its median, lowest and highest value and its number of runs), `memoire_a_prevoir_octets` (memory to plan, in bytes), `taille` (smallest validated size), `ecarts` (what the bench sets differently from the default installation), `historique` (earlier measurements).
 
 The same data is served live by the API (`GET https://api.stileex.xyz/v1/apps`, `/v1/apps/{slug}`) and by the MCP server `xyz.stileex/measured-requirements` (`https://mcp.stileex.xyz/mcp/requirements`), with no key.
 
@@ -62,4 +85,4 @@ Under the **CC BY 4.0** license: you may reuse the data, citing Stileex and link
 
 ## Updates
 
-A new measurement is made at every major or minor version of an application, and at least once a year. Each earlier measurement stays published on the page of its application. This repository is refreshed from the platform every week by `scripts/sync.sh`.
+A new measurement is made at every major or minor version of an application, and at least once a year. Each earlier measurement stays published on the page of its application. This repository is refreshed from the platform every week by `scripts/sync.sh`, which publishes the new files only when they pass `scripts/check.py`.

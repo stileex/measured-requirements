@@ -1,10 +1,16 @@
 #!/bin/bash
 # Refreshes data/ from the platform: the current measurements, as published at stileex.xyz.
+# Nothing in data/ changes unless both files were fetched and passed scripts/check.py.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-curl -fsS https://stileex.xyz/data/measurements.json -o data/measurements.json.tmp
-curl -fsS https://stileex.xyz/data/measurements.csv -o data/measurements.csv.tmp
-python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); assert d["license"] == "CC BY 4.0" and d["measurements"], "empty or unlicensed"' data/measurements.json.tmp
-mv data/measurements.json.tmp data/measurements.json
-mv data/measurements.csv.tmp data/measurements.csv
-echo "$(python3 -c 'import json; print(len(json.load(open("data/measurements.json"))["measurements"]))') measurements"
+
+new=$(mktemp -d)
+trap 'rm -rf "$new"' EXIT
+
+for file in measurements.json measurements.csv; do
+  curl -fsS --proto '=https' --connect-timeout 10 --max-time 120 --retry 5 --retry-all-errors \
+    "https://stileex.xyz/data/$file" -o "$new/$file"
+done
+
+python3 scripts/check.py data "$new/measurements.json" "$new/measurements.csv" data/measurements.json
+cp "$new/measurements.json" "$new/measurements.csv" data/
