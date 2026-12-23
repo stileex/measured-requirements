@@ -33,7 +33,7 @@ Every measurement carries the version of the application, its image digest, the 
 - **Memory to plan**: the highest working memory peak of the whole server, over every run, the first start and the build on the server when there is one, plus 25%.
 - **Smallest validated size**: the smallest size of a neutral scale (memory of 512 MiB, 1, 2, 4, 8 or 16 GiB; 1, 2, 4 or 8 vCPU) that holds the memory to plan, with CPU under 70% of its vCPU, validated by a replay of the sustained profile on a server cut to that size.
 
-The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/method)**. The scripts of the bench, under the MIT license: **[stileex.xyz/en/method#scripts](https://stileex.xyz/en/method#scripts)**.
+The full method, versioned: **[stileex.xyz/en/method](https://stileex.xyz/en/method)**.
 
 ## Files
 
@@ -65,7 +65,7 @@ Columns of `measurements.csv`:
 | `on_simafri_self_managed_url` | page of that plan, self-managed |
 | `on_simafri_managed_url` | page of that plan, managed |
 
-`measurements.json` keeps the field names of the bench, in French. The main ones: `nom` (name), `banc` (bench: processor, kernel, versions of Proxmox VE, Docker and k6), `images` (container images with their digest), `profils` (the three profiles, each figure with its median, lowest and highest value and its number of runs), `memoire_a_prevoir_octets` (memory to plan, in bytes), `taille` (smallest validated size), `ecarts` (what the bench sets differently from the default installation), `historique` (earlier measurements).
+`measurements.json` keeps the field names of the bench, in French. The main ones: `nom` (name), `banc` (bench: system, versions of Docker, Compose and k6), `images` (container images with their digest), `profils` (the three profiles, each figure with its median, lowest and highest value and its number of runs), `memoire_a_prevoir_octets` (memory to plan, in bytes), `taille` (smallest validated size), `ecarts` (what the bench sets differently from the default installation), `historique` (earlier measurements).
 
 The same data is served live by the API (`GET https://api.stileex.xyz/v1/apps`, `/v1/apps/{slug}`) and by the MCP server `xyz.stileex/measured-requirements` (`https://mcp.stileex.xyz/mcp/requirements`), with no key.
 
