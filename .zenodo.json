@@ -1,0 +1,28 @@
+{
+  "title": "Measured server requirements of self-hosted software",
+  "upload_type": "dataset",
+  "description": "<p>The real working memory, CPU and disk of self-hosted applications, measured on a bench at idle, under light use and under sustained use, with the memory to plan for the whole server and the smallest server size validated by a replay. Every measurement carries the version of the application, its image digest, the date and the version of the method.</p><p>Each application has its page at <a href=\"https://stileex.xyz/en/apps\">stileex.xyz/en/apps</a>. The method: <a href=\"https://stileex.xyz/en/method\">stileex.xyz/en/method</a>.</p>",
+  "creators": [
+    {
+      "name": "Stileex"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "self-hosting",
+    "server requirements",
+    "memory",
+    "CPU",
+    "Docker",
+    "benchmark"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://stileex.xyz/en/data",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ]
+}
