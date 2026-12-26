@@ -27,7 +27,7 @@ Every measurement carries the version of the application, its image digest, the 
 
 ## What is measured
 
-- **Three profiles**: idle (installed, no data), light use (10 simulated users or the application's own unit) and sustained use (50), each after a reference dataset, played by k6 from another server.
+- **Three profiles**: idle (installed, no data), light use (10 simulated users or the application's own unit) and sustained use (50, or the number in the application's protocol), each after a reference dataset, played by k6 from another server.
 - **At least two independent runs per profile**, each from a clean snapshot with a fresh installation; a third run when the two differ by more than 10% on a central value. The median and the range (lowest to highest) are published.
 - **Working memory**: memory in use minus the inactive file cache, read once per second in cgroup v2, for every service of the application and for the whole server (system and Docker included). CPU in vCPU. Disk reads and writes of the server's file system.
 - **Memory to plan**: the highest working memory peak of the whole server, over every run, the first start and the build on the server when there is one, plus 25%.
