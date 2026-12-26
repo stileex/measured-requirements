@@ -64,6 +64,9 @@ Columns of `measurements.csv`:
 | `on_simafri_disk_gb` | disk of that plan, in GB |
 | `on_simafri_self_managed_url` | page of that plan, self-managed |
 | `on_simafri_managed_url` | page of that plan, managed |
+| `simulated_users` | users simulated at the same time under that profile, `0` at idle |
+| `dataset_size` | size of the reference dataset loaded before the load, in `dataset_unit`, `0` when the profile has none |
+| `dataset_unit` | unit of the reference dataset, such as `post`, `invoice` or `message` |
 
 `measurements.json` keeps the field names of the bench, in French. The main ones: `nom` (name), `banc` (bench: system, versions of Docker, Compose and k6), `images` (container images with their digest), `profils` (the three profiles, each figure with its median, lowest and highest value and its number of runs), `memoire_a_prevoir_octets` (memory to plan, in bytes), `taille` (smallest validated size), `ecarts` (what the bench sets differently from the default installation), `historique` (earlier measurements).
 
