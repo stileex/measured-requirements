@@ -21,6 +21,8 @@ FIGURES = (
     "memory_to_plan_bytes",
     "validated_vcpu",
     "validated_memory_mib",
+    "simulated_users",
+    "dataset_size",
 )
 
 
@@ -29,20 +31,22 @@ def stop(message):
 
 
 def applications(path):
+    """The applications of a file, each with the version, the date and the method of its measurement."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     if data.get("license") != "CC BY 4.0":
         stop(f"{path}: the license is not CC BY 4.0")
-    ids = [m["id"] for m in data.get("measurements") or []]
-    if not ids:
+    measurements = data.get("measurements") or []
+    found = {m["id"]: (m["version"], m["date"], m["methode"]) for m in measurements}
+    if not found:
         stop(f"{path}: no measurement")
-    if len(ids) != len(set(ids)):
+    if len(found) != len(measurements):
         stop(f"{path}: an application appears twice")
-    return set(ids)
+    return found
 
 
 def check_data(new_json, new_csv, current_json=None):
-    ids = applications(new_json)
+    new = applications(new_json)
 
     with open(new_csv, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -51,26 +55,31 @@ def check_data(new_json, new_csv, current_json=None):
             stop(f"{new_csv}: missing columns {sorted(missing)}")
         profiles = {}
         for row in reader:
-            profiles.setdefault(row["application"], []).append(row["profile"])
+            application = row["application"]
+            profiles.setdefault(application, []).append(row["profile"])
+            # The two files are fetched one after the other: they must hold the same measurement.
+            measurement = (row["version"], row["date"], row["method"])
+            if measurement != new.get(application, measurement):
+                stop(f"{application}: {' '.join(measurement)} in the CSV, {' '.join(new[application])} in the JSON")
             for name in FIGURES:
                 # A profile that could not be measured has empty figures, which is allowed.
                 if row[name]:
                     try:
                         float(row[name])
                     except ValueError:
-                        stop(f"{new_csv}: {row['application']}, {row['profile']}: {name} is not a number")
+                        stop(f"{new_csv}: {application}, {row['profile']}: {name} is not a number")
 
-    if set(profiles) != ids:
-        stop(f"the JSON and the CSV do not hold the same applications: {sorted(set(profiles) ^ ids)}")
+    if set(profiles) != set(new):
+        stop(f"the JSON and the CSV do not hold the same applications: {sorted(set(profiles) ^ set(new))}")
     for application, found in profiles.items():
         if sorted(found) != sorted(PROFILES):
             stop(f"{new_csv}: {application} has the profiles {found}")
 
     if current_json and os.path.exists(current_json):
-        gone = applications(current_json) - ids
+        gone = set(applications(current_json)) - set(new)
         if gone and os.environ.get("ALLOW_REMOVALS") != "true":
             stop(f"applications missing from the new data: {sorted(gone)}")
-    print(f"{len(ids)} measurements")
+    print(f"{len(new)} measurements")
 
 
 def check_readme(readme, csv_path):

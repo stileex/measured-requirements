@@ -3,6 +3,11 @@ name: Refresh the data
 on:
   schedule:
     - cron: '17 4 * * 1'
+  # The README is the card of the dataset on Hugging Face too: a change to it goes there at once,
+  # and a change to the refresh is played the day it is merged.
+  push:
+    branches: [main]
+    paths: [README.md, 'scripts/**', .github/workflows/sync.yml]
   workflow_dispatch:
     inputs:
       allow_removals:
@@ -22,7 +27,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The head of main, not the commit that started the run: a run that waited its turn would
+      # otherwise push behind the data of the one before it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - name: Fetch the current measurements from stileex.xyz
         env:
           ALLOW_REMOVALS: ${{ inputs.allow_removals }}
